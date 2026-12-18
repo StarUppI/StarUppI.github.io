@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic homepage of Kyungeun Kim, Samsung Display. Research interests in machine learning, computer vision, industrial inspection, data-centric AI, and manufacturing analytics.">
+  <title>Kyungeun Kim — Academic Homepage</title>
+  <style>
+    :root{
+      --bg:#faf9f7;
+      --surface:#ffffff;
+      --text:#171717;
+      --muted:#68635d;
+      --line:#e5e0d8;
+      --soft:#f1eee8;
+      --accent:#111111;
+      --max:1060px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.7;
+    }
+    a{color:inherit}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin:0 auto}
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(250,249,247,.93);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      min-height:68px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+    .brand{
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:-.02em;
+    }
+    .navlinks{
+      display:flex;
+      gap:22px;
+      font-size:14px;
+      color:#57524c;
+    }
+    .navlinks a{text-decoration:none}
+    .navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
+
+    .hero{
+      padding:96px 0 88px;
+      display:grid;
+      grid-template-columns:1.45fr .75fr;
+      gap:64px;
+      align-items:center;
+    }
+    .eyebrow{
+      margin:0 0 14px;
+      color:#77716a;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .hero h1{
+      margin:0 0 24px;
+      font-size:clamp(52px,8vw,88px);
+      line-height:.96;
+      letter-spacing:-.07em;
+    }
+    .lead{
+      margin:0;
+      max-width:720px;
+      color:#4d4943;
+      font-size:20px;
+    }
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:28px;
+    }
+    .button{
+      display:inline-block;
+      padding:10px 16px;
+      border:1px solid #d4d0c9;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:750;
+      background:#fff;
+    }
+    .button.dark{
+      color:#fff;
+      background:var(--accent);
+      border-color:var(--accent);
+    }
+    .profile{
+      padding:26px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:22px;
+    }
+    .initials{
+      width:82px;
+      height:82px;
+      display:grid;
+      place-items:center;
+      margin-bottom:18px;
+      border-radius:50%;
+      background:#e4e0d9;
+      font-size:22px;
+      font-weight:850;
+    }
+    .profile strong{display:block;font-size:19px}
+    .profile span{display:block;color:var(--muted);font-size:14px}
+
+    section{
+      padding:82px 0;
+      border-top:1px solid var(--line);
+    }
+    section.soft{background:var(--soft)}
+    h2{
+      margin:0 0 28px;
+      font-size:38px;
+      line-height:1.08;
+      letter-spacing:-.045em;
+    }
+    h3{
+      margin:0 0 8px;
+      font-size:19px;
+      line-height:1.35;
+    }
+    .grid3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:17px;
+    }
+    .card{
+      padding:23px;
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:17px;
+    }
+    .card p{margin:0;color:var(--muted);font-size:15px}
+
+    .item{
+      display:grid;
+      grid-template-columns:76px 1fr;
+      gap:24px;
+      padding:27px 0;
+      border-top:1px solid #d8d3cb;
+    }
+    .item:first-of-type{border-top:0;padding-top:0}
+    .year{color:#77716a;font-weight:800}
+    .meta{
+      margin-top:6px;
+      color:#55514b;
+      font-size:14px;
+      font-weight:800;
+    }
+    .item p{
+      margin:10px 0 0;
+      color:var(--muted);
+    }
+    .tag{
+      display:inline-block;
+      margin-top:12px;
+      padding:5px 9px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#5f5a54;
+      font-size:12px;
+      font-weight:750;
+      background:#fff;
+    }
+
+    .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:72px;
+    }
+    .row{
+      padding:17px 0;
+      border-top:1px solid var(--line);
+    }
+    .row:first-of-type{border-top:0;padding-top:0}
+    .row strong{display:block}
+    .row span{display:block;color:var(--muted);font-size:14px}
+    .about-text{max-width:760px;color:#57524c}
+
+    .contact{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:30px;
+    }
+    .email{
+      font-weight:800;
+      text-decoration:underline;
+      text-underline-offset:4px;
+    }
+    .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+    .cform{display:grid;gap:14px}
+    .cform label{display:grid;gap:6px;font-size:14px;font-weight:750;color:#4d4943}
+    .cform input,.cform textarea{font:inherit;padding:11px 13px;border:1px solid #d4d0c9;border-radius:12px;background:#fff;color:var(--text)}
+    .cform input:focus,.cform textarea:focus{outline:2px solid #111;outline-offset:1px}
+    .cform .button{justify-self:start;cursor:pointer}
+    .form-status{margin:0;color:var(--muted);font-size:14px;min-height:1.4em}
+    footer{
+      padding:28px 0 38px;
+      color:#77716a;
+      font-size:13px;
+    }
+
+    @media (max-width: 780px){
+      .hero,.two,.grid3{grid-template-columns:1fr}
+      .hero{padding-top:60px}
+      .navlinks{display:none}
+      .contact{display:block}
+      .contact-grid{grid-template-columns:1fr;gap:28px}
+      .email{display:inline-block;margin-top:18px}
+      .item{grid-template-columns:1fr;gap:4px}
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top">Kyungeun Kim</a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#presentations">Presentations</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section style="border-top:0">
+      <div class="wrap hero">
+        <div>
+          <p class="eyebrow">Machine Learning · Computer Vision · Industrial AI</p>
+          <h1>Kyungeun Kim</h1>
+          <p class="lead">
+            Researcher at Samsung Display working on machine learning for
+            visual inspection, defect detection, data-centric learning,
+            and quantitative analysis of manufacturing problems.
+          </p>
+          <div class="actions">
+            <a class="button dark" href="#presentations">View presentations</a>
+            <a class="button" href="#contact">Contact</a>
+            <a class="button" href="https://github.com/StarUppI" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+
+        <aside class="profile" aria-label="Profile">
+          <div class="initials">KK</div>
+          <strong>Kyungeun Kim</strong>
+          <span>Samsung Display</span>
+          <span>Republic of Korea</span>
+        </aside>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="wrap">
+        <p class="eyebrow">Research</p>
+        <h2>Data-driven methods for manufacturing problems</h2>
+
+        <div class="grid3">
+          <article class="card">
+            <h3>Defect Detection</h3>
+            <p>Machine-learning methods for detecting and classifying defects in display-panel inspection.</p>
+          </article>
+          <article class="card">
+            <h3>Data-Centric Learning</h3>
+            <p>Data refinement, synthetic data, and learning strategies for limited or imbalanced defect samples.</p>
+          </article>
+          <article class="card">
+            <h3>Industrial Analytics</h3>
+            <p>Quantitative analysis, optimization, simulation, and decision-support methods for manufacturing systems.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="presentations" class="soft">
+      <div class="wrap">
+        <p class="eyebrow">Conference Presentations</p>
+        <h2>IMID presentations</h2>
+
+        <article class="item">
+          <div class="year">2026</div>
+          <div>
+            <h3>A Multi-Stage Defect Detection Framework Using Clustering-Based Data Refinement and Selective Classification</h3>
+            <div class="meta">IMID 2026 · Poster Presentation</div>
+            <span class="tag">2026</span>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="year">2025</div>
+          <div>
+            <h3>Generative AI-Enhanced Classification for Touch Screen Panel Inspection with Limited Defective Samples</h3>
+            <div class="meta">IMID 2025 · Poster 05_1308 · Presented</div>
+            <span class="tag">2025</span>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="year">2024</div>
+          <div>
+            <h3>Automatic Edge Inspection of Display Panels with Deep-Learning-Based Defect Classification</h3>
+            <div class="meta">IMID 2024 · Poster 04_1672 · Presented</div>
+            <span class="tag">2024</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap two">
+        <div>
+          <p class="eyebrow">Experience</p>
+          <h2>Samsung Display</h2>
+
+          <div class="row">
+            <strong>AI Inspection · Inspection Equipment Development</strong>
+            <span>Developing deep-learning models for automated visual inspection and defect classification of display panels</span>
+          </div>
+          <div class="row">
+            <strong>Technology Planning · Production Technology Research Institute</strong>
+            <span>Technology sensing — tracked and assessed emerging manufacturing and display technologies</span>
+          </div>
+          <div class="row">
+            <strong>Process Engineering · LCD Color Filter</strong>
+            <span>Analyzed process and equipment data across exposure, coating, developing, cleaning and baking steps, and optimized process recipes to improve yield and stabilize product quality</span>
+          </div>
+
+          <p class="about-text">
+            Since 2014 at Samsung Display — a path from hands-on process
+            engineering, through technology sensing, to building AI inspection
+            models. This combination of shop-floor equipment and process knowledge,
+            technology sensing, and machine learning shapes how I approach manufacturing
+            problems with data.
+          </p>
+        </div>
+
+        <div>
+          <p class="eyebrow">Academic Focus</p>
+          <h2>Industry + AI</h2>
+
+          <div class="row">
+            <strong>Manufacturing analytics</strong>
+            <span>Process optimization, anomaly detection, and quality prediction</span>
+          </div>
+          <div class="row">
+            <strong>Data and AI</strong>
+            <span>Limited-defect learning, synthetic data, and machine learning</span>
+          </div>
+          <div class="row">
+            <strong>Decision support</strong>
+            <span>Optimization, simulation, and quantitative decision-making</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="soft">
+      <div class="wrap">
+        <p class="eyebrow">Education</p>
+        <h2>Academic background</h2>
+
+        <div class="row">
+          <strong>Sungkyunkwan University</strong>
+          <span>M.S. in Industrial Engineering · 2026–Present</span>
+        </div>
+        <div class="row">
+          <strong>Ewha Womans University</strong>
+          <span>Big Data MBA · Graduate School of Business &amp; Management · 2017</span>
+        </div>
+        <div class="row">
+          <strong>Kookmin University</strong>
+          <span>B.S. · Department of Bio and Nano Chemistry · 2014</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="eyebrow">Research Direction</p>
+        <h2>From inspection data to quantitative decisions</h2>
+        <p class="about-text">
+          My current graduate study in Industrial Engineering connects manufacturing data analysis with
+          machine learning and industrial engineering: defect detection,
+          quality prediction, data-centric learning, process optimization,
+          simulation, and quantitative decision support.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s connect</h2>
+          <p style="color:#666;margin:0">For research questions, collaboration or career opportunities, leave a message and I will reply by email.</p>
+        </div>
+        <form id="contact-form" class="cform" action="https://formspree.io/f/xyejddgd" method="POST">
+          <label>Name<input type="text" name="name" required></label>
+          <label>Your email<input type="email" name="email" required></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <button class="button dark" type="submit">Send message</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Kyungeun Kim</div>
+  </footer>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      var f = e.target, st = document.getElementById('form-status');
+      st.textContent = 'Sending…';
+      try {
+        var r = await fetch(f.action, {method:'POST', body:new FormData(f), headers:{'Accept':'application/json'}});
+        if (r.ok) { f.reset(); st.textContent = 'Thank you — your message has been sent.'; }
+        else { st.textContent = 'Sorry, something went wrong. Please try again.'; }
+      } catch (err) { st.textContent = 'Sorry, something went wrong. Please try again.'; }
+    });
+  </script>
+</body>
+</html>
